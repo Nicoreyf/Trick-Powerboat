@@ -1064,7 +1064,7 @@
       </div>
 
       <div>
-        <form class="contact-form" onsubmit="submitForm(event)">
+        <form class="contact-form" onsubmit="submitForm(event)" id="contactForm">
           <div class="form-row">
             <div class="form-group">
               <label>First Name</label>
@@ -1183,10 +1183,34 @@
   }
 
   // ── CONTACT FORM
-  function submitForm(e) {
+  async function submitForm(e) {
     e.preventDefault();
-    document.getElementById('form-success').classList.add('show');
-    e.target.reset();
+    const form = e.target;
+    const btn = form.querySelector('button[type="submit"]');
+    const successEl = document.getElementById('form-success');
+
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('https://formspree.io/f/xlgwapll', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        successEl.classList.add('show');
+        form.reset();
+        btn.textContent = 'Message Sent ✓';
+      } else {
+        btn.textContent = 'Error — Try Again';
+        btn.disabled = false;
+      }
+    } catch (err) {
+      btn.textContent = 'Error — Try Again';
+      btn.disabled = false;
+    }
   }
 
   // ── INIT
