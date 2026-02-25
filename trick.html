@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trick Powerboats | 23 Widebody</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #050e1a;
+    --deep: #0a1828;
+    --blue: #0a4a7a;
+    --accent: #e8550a;
+    --gold: #c8902a;
+    --light: #d6e4f0;
+    --white: #f2f6fa;
+    --text: #94afc8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 72px;
+    background: linear-gradient(to bottom, rgba(5,14,26,.97), rgba(5,14,26,.85));
+    border-bottom: 1px solid rgba(200,144,42,.18);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: .12em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    transition: color .2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    background: var(--accent); color: #fff; border: none;
+    padding: .55rem 1.4rem; cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: #c43e00; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: .3s; }
+
+  /* ─── PAGES ───────────────────────────────── */
+  .page { display: none; padding-top: 72px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ─── HOME HERO ───────────────────────────── */
+  .hero {
+    position: relative; height: calc(100vh - 72px);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(5,14,26,.92) 0%, rgba(10,74,122,.35) 55%, rgba(5,14,26,.9) 100%),
+      url('https://static.wixstatic.com/media/40d6cd_e52a513504c149d5adeb94bb4de41353~mv2.jpg/v1/fill/w_980,h_517,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40d6cd_e52a513504c149d5adeb94bb4de41353~mv2.jpg') center/cover no-repeat;
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,40,80,.04) 3px, rgba(0,40,80,.04) 4px);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem;
+    animation: fadeUp .9s ease both;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.2rem;
+    display: flex; align-items: center; justify-content: center; gap: .7rem;
+  }
+  .hero-tag::before, .hero-tag::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--accent); }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 13vw, 11rem);
+    line-height: .92; letter-spacing: .04em;
+    color: var(--white);
+    text-shadow: 0 4px 60px rgba(10,74,122,.6);
+  }
+  .hero h1 .line2 { color: var(--accent); display: block; }
+
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300; letter-spacing: .06em;
+    color: var(--light); margin: 1.8rem auto .6rem;
+    max-width: 560px; line-height: 1.7;
+  }
+
+  .hero-badges {
+    display: flex; gap: 2.5rem; justify-content: center; margin: 2rem 0 2.5rem;
+  }
+  .badge {
+    text-align: center;
+  }
+  .badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; color: var(--accent); line-height: 1;
+  }
+  .badge-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text);
+  }
+
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    background: var(--accent); color: #fff; border: none;
+    padding: .85rem 2.2rem; cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: #c43e00; transform: translateY(-2px); }
+
+  .btn-outline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    background: transparent; color: var(--light);
+    border: 1px solid rgba(200,144,42,.5);
+    padding: .85rem 2.2rem; cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: border-color .2s, color .2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text);
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::before { content: ''; width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--gold)); }
+
+  /* ─── SECTIONS ────────────────────────────── */
+  .section { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section-wide { padding: 6rem 3rem; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .8rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    letter-spacing: .04em; line-height: 1;
+    color: var(--white);
+  }
+
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    margin: 1.2rem 0 2rem;
+  }
+
+  /* ─── ABOUT SECTION ───────────────────────── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+
+  .about-img {
+    position: relative;
+  }
+  .about-img img {
+    width: 100%; display: block;
+    filter: contrast(1.05) saturate(1.1);
+  }
+  .about-img::before {
+    content: '';
+    position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px;
+    border: 1px solid rgba(200,144,42,.3);
+    z-index: -1;
+  }
+  .about-img::after {
+    content: 'TRICK 23';
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    font-family: 'Bebas Neue', sans-serif; font-size: 5rem;
+    color: rgba(200,144,42,.07); line-height: 1;
+    pointer-events: none;
+  }
+
+  .about-text p {
+    color: var(--text); line-height: 1.85; margin-bottom: 1.2rem; font-size: 1rem;
+  }
+
+  /* ─── SPECS ───────────────────────────────── */
+  .specs-bg {
+    background: linear-gradient(to right, var(--deep), #091520);
+    border-top: 1px solid rgba(200,144,42,.12);
+    border-bottom: 1px solid rgba(200,144,42,.12);
+    padding: 5rem 3rem;
+  }
+
+  .specs-inner { max-width: 1200px; margin: 0 auto; }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2px; margin-top: 3rem;
+  }
+
+  .spec-item {
+    background: rgba(10,74,122,.08);
+    border: 1px solid rgba(10,74,122,.25);
+    padding: 1.5rem 1.8rem;
+    transition: background .2s;
+  }
+  .spec-item:hover { background: rgba(10,74,122,.2); }
+
+  .spec-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--white); line-height: 1;
+  }
+  .spec-key {
+    font-size: .78rem; letter-spacing: .1em; color: var(--text); margin-top: .3rem;
+    text-transform: uppercase;
+  }
+
+  /* ─── GALLERY ─────────────────────────────── */
+  .gallery-masonry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 6px;
+    margin-top: 3rem;
+  }
+
+  .gallery-masonry .g-item { overflow: hidden; position: relative; cursor: pointer; }
+  .gallery-masonry .g-item:nth-child(3n+1) { grid-row: span 2; }
+  .gallery-masonry .g-item:nth-child(5n+2) { grid-column: span 2; }
+
+  .gallery-masonry img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform .5s ease;
+    filter: brightness(.9);
+  }
+  .gallery-masonry .g-item:hover img { transform: scale(1.06); filter: brightness(1); }
+
+  .gallery-masonry .g-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,14,26,.6) 0%, transparent 50%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .gallery-masonry .g-item:hover::after { opacity: 1; }
+
+  /* ─── LIGHTBOX ────────────────────────────── */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.92); align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 88vh; object-fit: contain; }
+  .lightbox-close {
+    position: fixed; top: 1.5rem; right: 2rem;
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--white);
+    cursor: pointer; background: none; border: none;
+    transition: color .2s;
+  }
+  .lightbox-close:hover { color: var(--accent); }
+
+  /* ─── POWER OPTIONS ───────────────────────── */
+  .power-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .power-card {
+    border: 1px solid rgba(200,144,42,.2);
+    background: linear-gradient(135deg, rgba(10,74,122,.12), rgba(5,14,26,.6));
+    padding: 2rem 1.8rem;
+    position: relative; overflow: hidden;
+    transition: border-color .25s, transform .25s;
+  }
+  .power-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .power-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    opacity: 0; transition: opacity .25s;
+  }
+  .power-card:hover::before { opacity: 1; }
+
+  .power-engine {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--accent); line-height: 1;
+  }
+  .power-desc { font-size: .85rem; color: var(--text); margin-top: .5rem; line-height: 1.6; }
+  .power-hp {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--white); margin-top: .8rem;
+  }
+
+  /* ─── CTA BANNER ──────────────────────────── */
+  .cta-banner {
+    background:
+      linear-gradient(to right, rgba(232,85,10,.9), rgba(10,74,122,.8)),
+      url('https://static.wixstatic.com/media/40d6cd_7ec95c00831a427ca853930eb83b7207~mv2.jpg/v1/fill/w_920,h_690,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40d6cd_7ec95c00831a427ca853930eb83b7207~mv2.jpg') center/cover;
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+
+  .cta-banner h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: .06em;
+  }
+  .cta-banner p {
+    font-size: 1.1rem; color: rgba(255,255,255,.85); margin: 1rem 0 2.5rem;
+    max-width: 550px; margin-left: auto; margin-right: auto;
+  }
+
+  /* ─── CONSTRUCTION PAGE ───────────────────── */
+  .timeline {
+    position: relative; margin-top: 3rem;
+    padding-left: 3rem;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--accent), var(--blue), transparent);
+  }
+
+  .timeline-item {
+    position: relative; margin-bottom: 3.5rem;
+    animation: fadeUp .6s ease both;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2.5rem; top: .5rem;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px var(--accent);
+  }
+
+  .timeline-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .8rem; letter-spacing: .2em; color: var(--accent); margin-bottom: .3rem;
+  }
+  .timeline-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: .6rem;
+  }
+  .timeline-text { color: var(--text); line-height: 1.75; font-size: .95rem; }
+
+  .material-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .material-card {
+    background: rgba(10,74,122,.1); border: 1px solid rgba(10,74,122,.3);
+    padding: 2rem; transition: border-color .2s;
+  }
+  .material-card:hover { border-color: var(--gold); }
+  .material-icon { font-size: 2rem; margin-bottom: .8rem; }
+  .material-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: .5rem;
+  }
+  .material-desc { font-size: .88rem; color: var(--text); line-height: 1.65; }
+
+  /* ─── FINANCE PAGE ────────────────────────── */
+  .finance-hero {
+    background:
+      linear-gradient(to right, rgba(5,14,26,.96), rgba(10,74,122,.4)),
+      url('https://static.wixstatic.com/media/40d6cd_e52a513504c149d5adeb94bb4de41353~mv2.jpg') center/cover;
+    padding: 6rem 3rem;
+    text-align: center;
+  }
+
+  .finance-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+
+  .finance-card {
+    border: 1px solid rgba(200,144,42,.2);
+    background: linear-gradient(to bottom, rgba(10,74,122,.1), rgba(5,14,26,.7));
+    padding: 2.5rem 2rem;
+    text-align: center; transition: transform .25s, border-color .25s;
+  }
+  .finance-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+  .finance-card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .finance-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: .7rem;
+  }
+  .finance-card-text { font-size: .9rem; color: var(--text); line-height: 1.7; }
+
+  .calculator-box {
+    background: rgba(10,74,122,.1); border: 1px solid rgba(200,144,42,.2);
+    padding: 3rem; max-width: 600px; margin: 3rem auto 0;
+  }
+
+  .calc-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 1.5rem;
+    color: var(--accent);
+  }
+
+  .calc-row {
+    display: flex; gap: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap;
+  }
+
+  .calc-group { flex: 1; min-width: 160px; }
+  .calc-group label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .78rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--text); margin-bottom: .4rem;
+  }
+  .calc-group input, .calc-group select {
+    width: 100%;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(10,74,122,.5);
+    color: var(--white); padding: .7rem 1rem; font-family: 'Barlow', sans-serif;
+    font-size: 1rem; outline: none;
+    transition: border-color .2s;
+  }
+  .calc-group input:focus, .calc-group select:focus { border-color: var(--accent); }
+  .calc-group select option { background: var(--deep); }
+
+  .calc-result {
+    background: rgba(232,85,10,.12); border: 1px solid rgba(232,85,10,.35);
+    padding: 1.5rem 2rem; margin-top: 1.5rem; text-align: center; display: none;
+  }
+  .calc-result.show { display: block; }
+  .calc-monthly {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--accent);
+  }
+  .calc-note { font-size: .78rem; color: var(--text); margin-top: .3rem; }
+
+  /* ─── VIDEOS PAGE ─────────────────────────── */
+  .video-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+
+  .video-card {
+    background: var(--deep); border: 1px solid rgba(10,74,122,.3);
+    overflow: hidden; transition: transform .25s, border-color .25s;
+  }
+  .video-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+  .video-thumb {
+    position: relative; aspect-ratio: 16/9; overflow: hidden;
+    background: rgba(10,74,122,.2); cursor: pointer;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.3); transition: background .2s;
+  }
+  .video-thumb:hover .video-play { background: rgba(232,85,10,.4); }
+  .video-play-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: rgba(232,85,10,.9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; transition: transform .2s;
+  }
+  .video-thumb:hover .video-play-btn { transform: scale(1.1); }
+
+  .video-info { padding: 1.5rem; }
+  .video-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: .4rem;
+  }
+  .video-meta { font-size: .8rem; color: var(--text); }
+
+  /* ─── CONTACT PAGE ────────────────────────── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; margin-top: 3rem;
+  }
+
+  .contact-info-block { margin-bottom: 2.5rem; }
+  .contact-info-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: .4rem;
+  }
+  .contact-info-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--white); line-height: 1.4;
+  }
+
+  .contact-form { display: grid; gap: 1.2rem; }
+
+  .form-group { display: grid; gap: .35rem; }
+  .form-group label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(10,74,122,.4);
+    color: var(--white); padding: .85rem 1.1rem;
+    font-family: 'Barlow', sans-serif; font-size: .95rem; outline: none;
+    transition: border-color .2s;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--accent);
+  }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .form-group select option { background: var(--deep); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  .form-success {
+    display: none; background: rgba(10,122,50,.15); border: 1px solid rgba(10,200,80,.3);
+    padding: 1.2rem 1.5rem; text-align: center; color: #5be88a; margin-top: .5rem;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem;
+  }
+  .form-success.show { display: block; }
+
+  /* ─── FOOTER ──────────────────────────────── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid rgba(200,144,42,.15);
+    padding: 3rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--white);
+  }
+  .footer-logo span { color: var(--accent); }
+
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--text); text-decoration: none; transition: color .2s; cursor: pointer;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-copy {
+    font-size: .78rem; color: rgba(148,175,200,.4);
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: .08em;
+  }
+
+  /* ─── ANIMATIONS ──────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+    .section { padding: 4rem 1.5rem; }
+    .specs-bg { padding: 4rem 1.5rem; }
+    .hero-badges { gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .gallery-masonry { grid-template-columns: 1fr; }
+    .gallery-masonry .g-item:nth-child(3n+1) { grid-row: span 1; }
+    .gallery-masonry .g-item:nth-child(5n+2) { grid-column: span 1; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">TRICK<span>.</span>POWERBOATS</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('construction')" id="nav-construction">Construction</a></li>
+    <li><a onclick="showPage('videos')" id="nav-videos">Videos</a></li>
+    <li><a onclick="showPage('finance')" id="nav-finance">Finance</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('contact')">Get a Quote</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" style="display:none;position:fixed;top:72px;left:0;right:0;background:rgba(5,14,26,.98);z-index:99;padding:1.5rem 2rem;border-bottom:1px solid rgba(200,144,42,.15);">
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:1.2rem;">
+    <li><a style="font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;cursor:pointer;" onclick="showPage('home');toggleMobile()">Home</a></li>
+    <li><a style="font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;cursor:pointer;" onclick="showPage('construction');toggleMobile()">Construction</a></li>
+    <li><a style="font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;cursor:pointer;" onclick="showPage('videos');toggleMobile()">Videos</a></li>
+    <li><a style="font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;cursor:pointer;" onclick="showPage('finance');toggleMobile()">Finance</a></li>
+    <li><a style="font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);text-decoration:none;cursor:pointer;" onclick="showPage('contact');toggleMobile()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Handcrafted in the USA</div>
+      <h1>TRICK<span class="line2">23 WIDEBODY</span></h1>
+      <p class="hero-sub">The most exhilarating 23-foot catamaran ever built. Engineered for speed, designed for confidence, crafted for legends.</p>
+      <div class="hero-badges">
+        <div class="badge"><div class="badge-num">23'</div><div class="badge-label">Length</div></div>
+        <div class="badge"><div class="badge-num">500R</div><div class="badge-label">Max Power</div></div>
+        <div class="badge"><div class="badge-num">8.5'</div><div class="badge-label">Beam Width</div></div>
+        <div class="badge"><div class="badge-num">100%</div><div class="badge-label">Custom Built</div></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('contact')">Secure Your Build Slot</button>
+        <button class="btn-outline" onclick="showPage('construction')">See How It's Built</button>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- About -->
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://static.wixstatic.com/media/40d6cd_e52a513504c149d5adeb94bb4de41353~mv2.jpg/v1/fill/w_980,h_517,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40d6cd_e52a513504c149d5adeb94bb4de41353~mv2.jpg" alt="Trick 23 Widebody">
+      </div>
+      <div class="about-text">
+        <div class="section-label">About the Trick 23</div>
+        <h2 class="section-title">WHERE PERFORMANCE<br>MEETS PRECISION</h2>
+        <div class="divider"></div>
+        <p>Welcome to Trick Powerboats. The Trick 23' Widebody was created and tooled by Jeff Haag, who invested nearly two years in its meticulous design and construction — a labor of love born from a lifetime of experience on the water.</p>
+        <p>The Trick 23' features a contemporary catamaran design with an elevated center pod, perfectly engineered to accommodate today's heavier, higher-horsepower outboard motors. Exceptional handling at every speed — no hop, no porpoise, just pure, rail-carving power.</p>
+        <p>Finally, a 23-foot cat that puts the wind in your hair, not in your face. Full wrap-around windshield. 2+2 cockpit that feels like a much larger boat. The Trick 23 does everything right.</p>
+        <button class="btn-primary" style="margin-top:1.5rem;" onclick="showPage('contact')">Call Jeff: 502-416-5558</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specs -->
+  <div class="specs-bg">
+    <div class="specs-inner">
+      <div class="section-label">Technical Data</div>
+      <h2 class="section-title">SPECIFICATIONS</h2>
+      <div class="divider"></div>
+      <div class="specs-grid">
+        <div class="spec-item"><div class="spec-val">23' 1"</div><div class="spec-key">Length Overall</div></div>
+        <div class="spec-item"><div class="spec-val">8.5'</div><div class="spec-key">Beam</div></div>
+        <div class="spec-item"><div class="spec-val">1405 lbs</div><div class="spec-key">Weight Unrigged</div></div>
+        <div class="spec-item"><div class="spec-val">55"</div><div class="spec-key">Tunnel Width</div></div>
+        <div class="spec-item"><div class="spec-val">67"</div><div class="spec-key">Cockpit Width</div></div>
+        <div class="spec-item"><div class="spec-val">33"</div><div class="spec-key">Cockpit Depth</div></div>
+        <div class="spec-item"><div class="spec-val">2+2</div><div class="spec-key">Cockpit Layout</div></div>
+        <div class="spec-item"><div class="spec-val">3/8"</div><div class="spec-key">Acrylic Windscreen</div></div>
+        <div class="spec-item"><div class="spec-val">Full Wrap</div><div class="spec-key">Wind Protection</div></div>
+        <div class="spec-item"><div class="spec-val">Capped</div><div class="spec-key">Deck / No Rub Rail</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Power Options -->
+  <div class="section">
+    <div class="section-label">Engine Options</div>
+    <h2 class="section-title">POWER YOUR RIDE</h2>
+    <div class="divider"></div>
+    <div class="power-cards">
+      <div class="power-card">
+        <div class="power-engine">Mercury 300R</div>
+        <div class="power-desc">Single engine configuration — ideal for fuel-efficient weekend cruising with serious performance.</div>
+        <div class="power-hp">300 HP · Single</div>
+      </div>
+      <div class="power-card">
+        <div class="power-engine">Mercury 400R</div>
+        <div class="power-desc">The sweet spot between power and efficiency. A proven performer in performance catamaran applications.</div>
+        <div class="power-hp">400 HP · Single</div>
+      </div>
+      <div class="power-card">
+        <div class="power-engine">Mercury 500R</div>
+        <div class="power-desc">Maximum single-engine power. The 500R transforms the Trick 23 into a class-leading rocket.</div>
+        <div class="power-hp">500 HP · Single</div>
+      </div>
+      <div class="power-card">
+        <div class="power-engine">Twin 300R</div>
+        <div class="power-desc">Twin engine setup delivers unmatched power-to-weight and redundancy for offshore adventures.</div>
+        <div class="power-hp">600 HP · Twin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <div class="section-wide" style="padding: 0 3rem 6rem;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-label">Photo Gallery</div>
+      <h2 class="section-title">23 WIDEBODY IN ACTION</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-masonry" id="gallery">
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_75e3acedcc44422d87793129bbf48d91~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_e08419517bc34509bb405501bdb175fc~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_579025633d4e4637bd1a5b53bc8002c3~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_12956f660a4d448cbb7cae07c1f24463~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_4b49332c925a4b3e8bfa019c9039cb59~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_964d9755fc91475196278f4d39e90521~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_61d37f0e32c54c1792f0ac758347fdcd~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_25ebd7e84d9047c6ac71871ab08a83dd~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_9a08ed808ca84bbe83a2fc01b4e33e5d~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_66d548928b3a46f2b7710a2ea38f1b7a~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_89500318219b4c9ca6b058c4177521a8~mv2.jpg" alt=""></div>
+      <div class="g-item" onclick="openLightbox(this)"><img src="https://static.wixstatic.com/media/40d6cd_ff48337db8f14fe3a727de217f30cb24~mv2.jpg" alt=""></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <div class="section-label" style="color:#fff8;margin-bottom:.5rem;">All Boats Are Custom Built</div>
+    <h2>READY TO OWN<br>THE WATER?</h2>
+    <p>Call Jeff directly to get a personalized quote and lock in your build slot. Limited slots available per year.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('contact')">Get a Quote Today</button>
+      <button class="btn-outline" onclick="showPage('finance')" style="border-color:rgba(255,255,255,.4);color:#fff;">Finance Options</button>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ══════════════════════════════════════════
+     CONSTRUCTION PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-construction">
+  <div class="section">
+    <div class="section-label">How It's Made</div>
+    <h1 class="section-title">CONSTRUCTION<br>PROCESS</h1>
+    <div class="divider"></div>
+    <p style="color:var(--text);max-width:700px;line-height:1.8;font-size:1rem;margin-bottom:4rem;">Every Trick Powerboat is handcrafted in the USA by Jeff Haag and his team. The build process is methodical, meticulous, and driven by an obsession with quality that you'll feel the moment you step aboard.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-num">STEP 01</div>
+        <div class="timeline-title">Hull Design & Tooling</div>
+        <div class="timeline-text">Jeff spent nearly two years refining the hull geometry using a combination of CAD modeling and real-world water testing. The elevated center pod catamaran design was specifically engineered to handle today's heavier outboard motors while maintaining perfect trim at all speeds.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-num">STEP 02</div>
+        <div class="timeline-title">Fiberglass Layup</div>
+        <div class="timeline-text">Premium marine-grade fiberglass is applied in precise layers over the hand-built mold. Each boat uses a high-density core sandwich construction for maximum strength-to-weight ratio. The result is a hull that is both incredibly rigid and remarkably light at just 1,405 lbs unrigged.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-num">STEP 03</div>
+        <div class="timeline-title">Deck & Cockpit Assembly</div>
+        <div class="timeline-text">The fully capped deck (no rub rail) is bonded to the hull using structural marine adhesive and mechanical fasteners. The 2+2 cockpit layout is carefully formed to deliver the feel of a much larger cat, with a 67" width and 33" depth giving driver and passengers serious room to move.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-num">STEP 04</div>
+        <div class="timeline-title">Windscreen Fabrication</div>
+        <div class="timeline-text">Our signature 3/8" acrylic full wrap-around windscreen is custom cut and fitted for each build. Unlike traditional cats where you look OVER the windscreen, the Trick 23 gives you a full view THROUGH it — keeping wind off your face and drama on the water.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-num">STEP 05</div>
+        <div class="timeline-title">Rigging & Power Installation</div>
+        <div class="timeline-text">Your choice of Mercury power is installed, rigged, and calibrated by Jeff personally. Controls, gauges, and wiring are routed with precision and care. Every connection is double-checked before the boat ever touches water.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-num">STEP 06</div>
+        <div class="timeline-title">Water Testing & Final Delivery</div>
+        <div class="timeline-text">Before leaving the shop, every Trick 23 undergoes thorough water testing to confirm handling characteristics, trim behavior, and performance targets. Jeff personally signs off on each boat — it doesn't leave until it meets his exacting standards.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="specs-bg">
+    <div class="specs-inner">
+      <div class="section-label">Materials & Build Standards</div>
+      <h2 class="section-title">BUILT TO LAST</h2>
+      <div class="divider"></div>
+      <div class="material-grid">
+        <div class="material-card">
+          <div class="material-icon">🔩</div>
+          <div class="material-title">Marine-Grade Fiberglass</div>
+          <div class="material-desc">High-quality woven fiberglass cloth with vinylester resin ensures superior strength and osmotic blister resistance for years of hard use.</div>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">🧱</div>
+          <div class="material-title">Sandwich Core Construction</div>
+          <div class="material-desc">Structural foam core bonded between fiberglass skins delivers an unmatched stiffness-to-weight ratio in the hull and deck.</div>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">🔬</div>
+          <div class="material-title">3/8" Acrylic Windscreen</div>
+          <div class="material-desc">Custom-cut, full wrap-around acrylic provides full wind protection — an industry first in this class of performance catamaran.</div>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">⚙️</div>
+          <div class="material-title">Mercury Outboard Power</div>
+          <div class="material-desc">Each boat is rigged with your choice of Mercury's latest 300R, 400R, or 500R outboards — the pinnacle of reliability and performance.</div>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">🎨</div>
+          <div class="material-title">Custom Color & Graphics</div>
+          <div class="material-desc">Every Trick 23 is custom finished to your specification. Gelcoat colors, graphics packages, and upholstery are all tailored to your vision.</div>
+        </div>
+        <div class="material-card">
+          <div class="material-icon">🏁</div>
+          <div class="material-title">Personal Delivery & Walkthrough</div>
+          <div class="material-desc">Jeff personally delivers your boat and walks you through every system — so you know your Trick 23 as well as he does on day one.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <h2>SECURE YOUR<br>BUILD SLOT</h2>
+    <p>Build slots are limited. Contact Jeff today to discuss your custom configuration and get pricing.</p>
+    <button class="btn-primary" onclick="showPage('contact')">Start Your Build</button>
+  </div>
+</div><!-- /construction -->
+
+<!-- ══════════════════════════════════════════
+     VIDEOS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-videos">
+  <div class="section">
+    <div class="section-label">In Action</div>
+    <h1 class="section-title">TRICK 23<br>ON VIDEO</h1>
+    <div class="divider"></div>
+    <p style="color:var(--text);max-width:600px;line-height:1.8;margin-bottom:1rem;">Watch the Trick 23 Widebody perform on the water. From calm cruises to full-throttle runs, these videos show what this catamaran can do.</p>
+
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb" onclick="openYT('dQw4w9WgXcQ')">
+          <img src="https://static.wixstatic.com/media/40d6cd_7ec95c00831a427ca853930eb83b7207~mv2.jpg/v1/fill/w_920,h_690,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40d6cd_7ec95c00831a427ca853930eb83b7207~mv2.jpg" alt="">
+          <div class="video-play"><div class="video-play-btn">▶</div></div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Trick 23 — Full Throttle Run w/ 500R</div>
+          <div class="video-meta">Mercury 500R · Lake Murray, SC</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb" onclick="openYT('dQw4w9WgXcQ')">
+          <img src="https://static.wixstatic.com/media/40d6cd_e52a513504c149d5adeb94bb4de41353~mv2.jpg/v1/fill/w_980,h_517,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40d6cd_e52a513504c149d5adeb94bb4de41353~mv2.jpg" alt="">
+          <div class="video-play"><div class="video-play-btn">▶</div></div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Rough Water Test — Trick 23 vs. Chop</div>
+          <div class="video-meta">Twin 300R · Open Water</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb" onclick="openYT('dQw4w9WgXcQ')">
+          <img src="https://static.wixstatic.com/media/40d6cd_75e3acedcc44422d87793129bbf48d91~mv2.jpg" alt="">
+          <div class="video-play"><div class="video-play-btn">▶</div></div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Cockpit Walkthrough w/ Jeff Haag</div>
+          <div class="video-meta">Builder Interview · Chapin, SC</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb" onclick="openYT('dQw4w9WgXcQ')">
+          <img src="https://static.wixstatic.com/media/40d6cd_4b49332c925a4b3e8bfa019c9039cb59~mv2.jpg" alt="">
+          <div class="video-play"><div class="video-play-btn">▶</div></div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Customer First Ride — Delivery Day</div>
+          <div class="video-meta">400R Single · Lake Murray</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb" onclick="openYT('dQw4w9WgXcQ')">
+          <img src="https://static.wixstatic.com/media/40d6cd_9a08ed808ca84bbe83a2fc01b4e33e5d~mv2.jpg" alt="">
+          <div class="video-play"><div class="video-play-btn">▶</div></div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Side-by-Side Comparison — Trick 23 vs Class</div>
+          <div class="video-meta">Performance Comparison</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb" onclick="openYT('dQw4w9WgXcQ')">
+          <img src="https://static.wixstatic.com/media/40d6cd_61d37f0e32c54c1792f0ac758347fdcd~mv2.jpg" alt="">
+          <div class="video-play"><div class="video-play-btn">▶</div></div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Trailering & Launch Walkthrough</div>
+          <div class="video-meta">How-To · Boat Ramp Tips</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YouTube modal -->
+  <div id="ytModal" style="display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;">
+    <button onclick="closeYT()" style="position:fixed;top:1.5rem;right:2rem;font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;background:none;border:none;cursor:pointer;">✕</button>
+    <div id="ytEmbed" style="width:min(800px,90vw);aspect-ratio:16/9;"></div>
+  </div>
+</div><!-- /videos -->
+
+<!-- ══════════════════════════════════════════
+     FINANCE PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-finance">
+  <div class="finance-hero">
+    <div class="section-label" style="color:rgba(255,255,255,.6);">Flexible Options</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);letter-spacing:.04em;margin-bottom:1rem;">FINANCE YOUR<br><span style="color:var(--accent);">TRICK 23</span></h1>
+    <p style="color:rgba(255,255,255,.75);max-width:540px;margin:0 auto;font-size:1.05rem;line-height:1.75;">Owning a Trick Powerboat doesn't have to wait. We work with leading marine lenders to get you competitive financing so you can hit the water sooner.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Why Finance With Us</div>
+    <h2 class="section-title">FINANCING OPTIONS</h2>
+    <div class="divider"></div>
+
+    <div class="finance-cards">
+      <div class="finance-card">
+        <div class="finance-card-icon">💳</div>
+        <div class="finance-card-title">Marine Loans</div>
+        <div class="finance-card-text">Traditional marine installment loans with competitive rates and terms from 36 to 240 months. Fixed monthly payments, no surprises.</div>
+      </div>
+      <div class="finance-card">
+        <div class="finance-card-icon">🏦</div>
+        <div class="finance-card-title">Bank & Credit Union</div>
+        <div class="finance-card-text">We work with your existing bank or credit union to streamline the financing process and get you approved quickly.</div>
+      </div>
+      <div class="finance-card">
+        <div class="finance-card-icon">📋</div>
+        <div class="finance-card-title">Pre-Approval Available</div>
+        <div class="finance-card-text">Get pre-approved before your build slot is secured so there are no delays when your boat is ready for delivery.</div>
+      </div>
+      <div class="finance-card">
+        <div class="finance-card-icon">🤝</div>
+        <div class="finance-card-title">Trade-Ins Welcome</div>
+        <div class="finance-card-text">Have a boat to trade? We can help facilitate the sale of your current boat and apply the proceeds toward your Trick 23.</div>
+      </div>
+    </div>
+
+    <div class="calculator-box">
+      <div class="calc-title">Payment Estimator</div>
+      <p style="color:var(--text);font-size:.88rem;margin-bottom:1.5rem;">Estimate your monthly payment. This is for illustration only — contact us for actual rates.</p>
+      <div class="calc-row">
+        <div class="calc-group">
+          <label>Boat Price ($)</label>
+          <input type="number" id="calc-price" value="90000" oninput="calcPayment()">
+        </div>
+        <div class="calc-group">
+          <label>Down Payment ($)</label>
+          <input type="number" id="calc-down" value="10000" oninput="calcPayment()">
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-group">
+          <label>Interest Rate (%)</label>
+          <input type="number" id="calc-rate" value="7.5" step="0.1" oninput="calcPayment()">
+        </div>
+        <div class="calc-group">
+          <label>Term (Months)</label>
+          <select id="calc-term" onchange="calcPayment()">
+            <option value="60">60 months (5 yr)</option>
+            <option value="84">84 months (7 yr)</option>
+            <option value="120" selected>120 months (10 yr)</option>
+            <option value="180">180 months (15 yr)</option>
+            <option value="240">240 months (20 yr)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="calcPayment()">Calculate Payment</button>
+      <div class="calc-result show" id="calc-result">
+        <div class="calc-monthly" id="calc-monthly">$931/mo</div>
+        <div class="calc-note">Estimated monthly payment · For illustration only · Subject to credit approval</div>
+      </div>
+    </div>
+
+    <div style="margin-top:4rem;background:rgba(10,74,122,.1);border:1px solid rgba(200,144,42,.2);padding:2.5rem;text-align:center;">
+      <div class="section-label">Ready to Move Forward?</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;margin-bottom:.8rem;">TALK TO JEFF DIRECTLY</h3>
+      <p style="color:var(--text);margin-bottom:1.5rem;max-width:480px;margin-left:auto;margin-right:auto;">Jeff will walk you through the complete pricing and financing process personally. No dealers, no middlemen.</p>
+      <button class="btn-primary" onclick="showPage('contact')">Contact Jeff Now</button>
+    </div>
+  </div>
+</div><!-- /finance -->
+
+<!-- ══════════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="section">
+    <div class="section-label">Get In Touch</div>
+    <h1 class="section-title">LET'S BUILD<br>YOUR BOAT</h1>
+    <div class="divider"></div>
+
+    <div class="contact-grid">
+      <div>
+        <p style="color:var(--text);line-height:1.85;margin-bottom:3rem;">Every Trick Powerboat is built to order and personally overseen by Jeff Haag. Reach out to discuss your build, get a quote, or ask any questions about the Trick 23 Widebody.</p>
+
+        <div class="contact-info-block">
+          <div class="contact-info-label">Phone</div>
+          <div class="contact-info-val">502-416-5558</div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Location</div>
+          <div class="contact-info-val">286 Sam Koon Rd.<br>Chapin, SC 29036</div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Builder</div>
+          <div class="contact-info-val">Jeff Haag</div>
+        </div>
+        <div class="contact-info-block">
+          <div class="contact-info-label">Build Availability</div>
+          <div class="contact-info-val" style="color:var(--accent);">Limited Slots Available</div>
+        </div>
+
+        <img src="https://static.wixstatic.com/media/40d6cd_d000b9bb87fc406a97122a537031d4cd~mv2.png/v1/fill/w_582,h_436,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40d6cd_d000b9bb87fc406a97122a537031d4cd~mv2.png" alt="Trick Powerboats Logo" style="max-width:200px;margin-top:2rem;filter:brightness(1.1);">
+      </div>
+
+      <div>
+        <form class="contact-form" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="555-000-1234">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Interested In</label>
+            <select>
+              <option>Trick 23 — Single 300R</option>
+              <option>Trick 23 — Single 400R</option>
+              <option>Trick 23 — Single 500R</option>
+              <option>Trick 23 — Twin 300R</option>
+              <option>Just Browsing / General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell Jeff about your build vision, timeline, or any questions you have..."></textarea>
+          </div>
+          <button class="btn-primary" type="submit" style="width:100%;padding:1.1rem;">Send Message</button>
+          <div class="form-success" id="form-success">✓ Thanks! Jeff will be in touch shortly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div><!-- /contact -->
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TRICK<span>.</span>POWERBOATS</div>
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('construction')">Construction</a>
+    <a onclick="showPage('videos')">Videos</a>
+    <a onclick="showPage('finance')">Finance</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Trick Powerboats · Chapin, SC · 502-416-5558</div>
+</footer>
+
+<script>
+  // ── PAGE NAVIGATION
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const el = document.getElementById('nav-' + id);
+    if (el) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── MOBILE MENU
+  function toggleMobile() {
+    const m = document.getElementById('mobileMenu');
+    m.style.display = m.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // ── LIGHTBOX
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  // ── YOUTUBE MODAL
+  function openYT(id) {
+    const modal = document.getElementById('ytModal');
+    modal.style.display = 'flex';
+    document.getElementById('ytEmbed').innerHTML =
+      `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${id}?autoplay=1" frameborder="0" allow="autoplay;encrypted-media" allowfullscreen style="position:absolute;inset:0;"></iframe>`;
+    document.getElementById('ytEmbed').style.position = 'relative';
+  }
+  function closeYT() {
+    document.getElementById('ytModal').style.display = 'none';
+    document.getElementById('ytEmbed').innerHTML = '';
+  }
+
+  // ── PAYMENT CALCULATOR
+  function calcPayment() {
+    const price = parseFloat(document.getElementById('calc-price').value) || 0;
+    const down = parseFloat(document.getElementById('calc-down').value) || 0;
+    const rate = parseFloat(document.getElementById('calc-rate').value) / 100 / 12;
+    const term = parseInt(document.getElementById('calc-term').value);
+    const principal = price - down;
+    if (principal <= 0 || rate <= 0) return;
+    const payment = principal * rate / (1 - Math.pow(1 + rate, -term));
+    document.getElementById('calc-monthly').textContent = '$' + Math.round(payment).toLocaleString() + '/mo';
+    document.getElementById('calc-result').classList.add('show');
+  }
+
+  // ── CONTACT FORM
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('form-success').classList.add('show');
+    e.target.reset();
+  }
+
+  // ── INIT
+  calcPayment();
+</script>
+</body>
+</html>
